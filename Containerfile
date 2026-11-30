@@ -10,14 +10,14 @@ COPY cosign.pub /cosign.pub
 # the build pulls. A pin alone does not prove origin: build.yml checks
 # Universal Blue's cosign signature on each digest (upstream-keys/) first.
 # Bump tag and digest together when intentionally rolling forward.
-FROM ghcr.io/ublue-os/akmods-nvidia-open:main-45-7.3.4-300.fc45.x86_64@sha256:64b2a100bf8458199bd3e991a629124b622767c3e5cb7c36e092f6d72a9604a2 AS akmods
+FROM ghcr.io/ublue-os/akmods-nvidia-open:main-45-7.3.6-300.fc45.x86_64@sha256:eefb32435c23b1549a7e2f8070f217e81238eab9d5414a781e219258a33143fd AS akmods
 
 # kinoite-main tracks the Fedora major (:45), not :latest. Upstream moves
 # :latest to a new Fedora release a few weeks after it ships, and Renovate
 # would deliver that as an auto-merged "digest" refresh. A Fedora major move
 # must be a deliberate PR that bumps this tag and the akmods -45- tag together;
 # upstream-release-watch.yml opens an issue when :latest moves past this pin.
-FROM ghcr.io/ublue-os/kinoite-main:45@sha256:55bac72a1c94b70ae67f8757564bf691a70bc5e3ba1bcd5e740cf504545ac6a2 AS kinoite
+FROM ghcr.io/ublue-os/kinoite-main:45@sha256:1ebc1d9561cc231ceaf7f04b3c2735e34b0d751f57618bbaba3735e765c80fbc AS kinoite
 
 # ---------------------------------------------------------------------------
 # intel: laptop/iGPU variant (published as emryk-ml-intel). Same payload and
