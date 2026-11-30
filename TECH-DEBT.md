@@ -56,4 +56,3 @@ in use was not.
 | Effort | Item | State | Closing test |
 |---|---|---|---|
 | decision | GHCR holds 359 tags on `emryk-ml` and 78 on `emryk-ml-intel`, including retired variant tags and daily tags from May 2026. Tag deletion is irreversible, so a retention rule has to be agreed first. | Open. | Written retention rule (which tags are kept, for how long) and a one-off cleanup that leaves `latest`, every `latest.YYYYMMDD` inside the rule, and nothing from retired variants. |
-| small | Remote branch `chore/kernel-7.2.11` is superseded by #204 and can be deleted. | Open. | Branch gone; `git branch -r --merged origin/main` shows only `main`. |
