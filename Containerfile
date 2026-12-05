@@ -10,7 +10,7 @@ COPY cosign.pub /cosign.pub
 # the build pulls. A pin alone does not prove origin: build.yml checks
 # Universal Blue's cosign signature on each digest (upstream-keys/) first.
 # Bump tag and digest together when intentionally rolling forward.
-FROM ghcr.io/ublue-os/akmods-nvidia-open:main-45-7.3.6-300.fc45.x86_64@sha256:82b8a9361b14f92b8737b5fc8bc6510e4ed87dacc13dd49365de737e4d3e7f42 AS akmods
+FROM ghcr.io/ublue-os/akmods-nvidia-open:main-45-7.3.6-300.fc45.x86_64@sha256:f33768cbd98637e849d5ece475897085a5c92b8d31de4fc3d2567dd9f0c43349 AS akmods
 
 # kinoite-main tracks the Fedora major (:45), not :latest. Upstream moves
 # :latest to a new Fedora release a few weeks after it ships, and Renovate
