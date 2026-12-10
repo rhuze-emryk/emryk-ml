@@ -682,7 +682,7 @@ jobs:
         id: bib
         uses: osbuild/bootc-image-builder-action@31d72f795564fb09943f0705025e75748da3a2d1 # main as of 2026-05-04
         with:
-          builder-image: quay.io/centos-bootc/bootc-image-builder:latest@sha256:a829b782ecee4764edcac472d5672a76f20002143618fcfbd17dc1cc7319e642
+          builder-image: quay.io/centos-bootc/bootc-image-builder:latest@sha256:b928804ca5b4c221d420ce6c41e30874513175031a14da2226ea0f2f33ccf1e5
           config-file: /tmp/boot-smoke-config.json
           image: ${{ env.SOURCE_IMAGE }}
           chown: ${{ steps.owner.outputs.uid }}:${{ steps.owner.outputs.gid }}
