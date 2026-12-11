@@ -827,7 +827,7 @@ jobs:
       # hosts would refuse never reaches a release tag.
       - name: Verify as an enforcing host would
         env:
-          FEDORA_TOOLS_IMAGE: registry.fedoraproject.org/fedora:44@sha256:27aeac3935c2eb2649d7927563e637389a60b2b60d213348c00e0f933d10264a
+          FEDORA_TOOLS_IMAGE: registry.fedoraproject.org/fedora:44@sha256:f3310432831d85fc030305aa8299b77c738fb451fb2d276606bfbc1a16db3d1b
         run: scripts/verify-host-signature-policy.sh "${IMAGE_REGISTRY}/${IMAGE_NAME}@${DIGEST}"
 
       # Manifest-only, same-repository copies happen only after the staged
