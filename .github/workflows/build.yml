@@ -442,12 +442,35 @@ jobs:
             echo "::error::sbom-input is only ${size_kb}KB — RPM DB extract failed."
             exit 1
           fi
+          # Normalise the staged os-release ID to plain `fedora`. Since
+          # ublue-os/main#3187 (2026-12-15) the base is a Fedora Remix whose
+          # os-release reads ID="fedora-remix" / ID_LIKE="fedora". Syft then
+          # writes pkg:rpm/fedora-remix/ PURLs and grype matches NOTHING
+          # against them (measured 2026-12-16 with syft v1.57.2 + grype
+          # v0.122.1: 0 matches as shipped, 112 with ID=fedora, same RPM DB).
+          # The RPMs are Fedora's own builds, so `fedora` is the correct
+          # namespace for CVE matching. Only this staged copy changes; the
+          # image keeps the os-release its base ships. Any other ID fails:
+          # a new upstream identity must be reviewed, not mapped silently.
+          src_id=$(sed -n 's/^ID="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' ./sbom-input/usr/lib/os-release)
+          echo "image os-release ID: ${src_id:-<none>}"
+          case "$src_id" in
+            fedora | fedora-remix)
+              sed -i 's/^ID=.*$/ID=fedora/' ./sbom-input/usr/lib/os-release ./sbom-input/etc/os-release
+              ;;
+            *)
+              echo "::error::image os-release ID is '${src_id:-<none>}', expected fedora or fedora-remix — grype would match nothing."
+              exit 1
+              ;;
+          esac
           # os-release must be staged and Fedora, or the scan
           # goes vacuous (grype can't map RPMs to the fedora namespace).
-          if ! grep -q '^ID=fedora' ./sbom-input/usr/lib/os-release; then
-            echo "::error::sbom-input os-release missing or not Fedora — grype would match nothing."
-            exit 1
-          fi
+          for staged in ./sbom-input/usr/lib/os-release ./sbom-input/etc/os-release; do
+            if ! grep -qx 'ID=fedora' "$staged"; then
+              echo "::error::$staged missing or not Fedora — grype would match nothing."
+              exit 1
+            fi
+          done
 
       - name: Install Syft
         if: steps.changes.outputs.build == 'true'
@@ -468,6 +491,15 @@ jobs:
           # Fedora packages and the CVE gate becomes a no-op that always passes.
           if ! grep -q 'syft:distro:' sbom.cdx.json; then
             echo "::error::SBOM has no distro metadata — grype would match nothing. Check os-release staging in the extract step."
+            exit 1
+          fi
+          # Distro metadata alone is not enough: with a non-`fedora` ID the SBOM
+          # still carries a distro, but its PURLs sit in a namespace grype has
+          # no data for. Every RPM must be in pkg:rpm/fedora/.
+          rpm_total=$(jq '[.components[] | select((.purl // "") | startswith("pkg:rpm/"))] | length' sbom.cdx.json)
+          rpm_fedora=$(jq '[.components[] | select((.purl // "") | startswith("pkg:rpm/fedora/"))] | length' sbom.cdx.json)
+          if [ "$rpm_total" -eq 0 ] || [ "$rpm_total" -ne "$rpm_fedora" ]; then
+            echo "::error::Only ${rpm_fedora} of ${rpm_total} RPM components are in the pkg:rpm/fedora/ namespace — grype would miss the rest."
             exit 1
           fi
           {
