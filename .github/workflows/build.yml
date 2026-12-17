@@ -225,6 +225,17 @@ jobs:
         if: steps.changes.outputs.build == 'true'
         run: scripts/verify-upstream-base-signatures.sh
 
+      # Fail in seconds, with the real reason, when the kinoite-main digest and
+      # the akmods tag carry different kernels. The post-build step "Verify
+      # NVIDIA akmods kernel matches base kernel" stays as the check on what
+      # was actually built, but a mismatched pair rarely gets that far: the
+      # build breaks first with an unrelated-looking error (PR #285, Dec 2026).
+      - name: Verify base pins carry the same kernel
+        # nvidia leg only, like the post-build check: the intel variant ships
+        # no out-of-tree kmods. The PR is red either way.
+        if: steps.changes.outputs.build == 'true' && matrix.variant == 'nvidia'
+        run: scripts/verify-kernel-pair.sh
+
       # This is optional, but if you see that your builds are way too big for the runners, you can enable this by uncommenting the following lines:
       - name: Maximize build space
         if: steps.changes.outputs.build == 'true'
