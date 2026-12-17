@@ -30,7 +30,7 @@ on:
 env:
   IMAGE_REGISTRY: ghcr.io/${{ github.repository_owner }}
   IMAGE_BASENAME: ${{ github.event.repository.name }}
-  BIB_IMAGE: quay.io/centos-bootc/bootc-image-builder:latest@sha256:02251daf6d6f8432bed6c46b4bce14ffefc3880bbdd3265cc8f17134a450ad3f
+  BIB_IMAGE: quay.io/centos-bootc/bootc-image-builder:latest@sha256:eb97e05e9040c3d51feeaafa2588f163b176ce46fdba0b186ee3fc50f6272b76
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
