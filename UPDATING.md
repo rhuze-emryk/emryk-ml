@@ -105,6 +105,11 @@ built. Renovate can update a base digest without editing that readable tag.
 `Verify NVIDIA akmods kernel matches base kernel` deliberately fails if the
 kernel in the pinned Kinoite base and the akmods tag differ.
 
+`Verify base pins carry the same kernel` makes the same comparison before the
+build, from the `ostree.linux` label of the pinned base digest
+(`scripts/verify-kernel-pair.sh`), so a mismatched pair fails in seconds with
+that reason instead of whatever breaks first in the build.
+
 The check reads the kernel from the pinned base, not from the built image:
 upstream's `nvidia-install.sh` downgrades the image's kernel to match the akmods
 tag, so the built NVIDIA image always agrees with the tag and cannot reveal a
