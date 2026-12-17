@@ -9,13 +9,21 @@ mock_rpm=${repo_root}/tests/fixtures/rpm-unowned.sh
 "$guard" --is-allowlisted /usr/libexec/emryk/update-nudge.sh
 "$guard" --is-allowlisted /usr/lib/sysctl.d/60-emryk-ptrace.conf
 
-# ublue-os/main#3029 units are allowlisted by exact name only.
-"$guard" --is-allowlisted /usr/lib/systemd/system/bootc-update-ca-trust.service
-"$guard" --is-allowlisted /usr/lib/systemd/system/bootc-update-crypto-policies.service
-if "$guard" --is-allowlisted /usr/lib/systemd/system/bootc-update-other.service; then
-    echo >&2 "broad bootc-update unit exception returned"
-    exit 1
-fi
+# The atomic-desktops ca-trust unit is allowlisted by exact path only
+# (the unit and its sysinit.target enable-symlink).
+"$guard" --is-allowlisted /usr/lib/systemd/system/atomic-update-ca-trust.service
+"$guard" --is-allowlisted /usr/lib/systemd/system/sysinit.target.wants/atomic-update-ca-trust.service
+for rejected in \
+    /usr/lib/systemd/system/atomic-update-other.service \
+    /usr/lib/systemd/system/sysinit.target.wants/atomic-update-other.service \
+    /usr/lib/systemd/system/sysinit.target.wants/arbitrary.service \
+    /usr/lib/systemd/system/bootc-update-ca-trust.service \
+    /usr/lib/systemd/system/bootc-update-crypto-policies.service; do
+    if "$guard" --is-allowlisted "$rejected"; then
+        echo >&2 "broad unit exception returned for $rejected"
+        exit 1
+    fi
+done
 
 if "$guard" --is-allowlisted /usr/libexec/emryk/arbitrary; then
     echo >&2 "broad Emryk payload exception returned"
