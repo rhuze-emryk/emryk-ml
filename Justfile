@@ -1,6 +1,6 @@
 export image_name := env("IMAGE_NAME", "emryk-ml")
 export default_tag := env("DEFAULT_TAG", "latest")
-export bib_image := env("BIB_IMAGE", "quay.io/centos-bootc/bootc-image-builder:latest@sha256:eb97e05e9040c3d51feeaafa2588f163b176ce46fdba0b186ee3fc50f6272b76")
+export bib_image := env("BIB_IMAGE", "quay.io/centos-bootc/bootc-image-builder:latest@sha256:705513cdf429c3c02828b213a40ae37990499dcd95870ba70a64c505b2a43e5d")
 
 [private]
 default:
