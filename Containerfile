@@ -17,7 +17,7 @@ FROM ghcr.io/ublue-os/akmods-nvidia-open:main-45-7.3.9-300.fc45.x86_64@sha256:9f
 # would deliver that as an auto-merged "digest" refresh. A Fedora major move
 # must be a deliberate PR that bumps this tag and the akmods -45- tag together;
 # upstream-release-watch.yml opens an issue when :latest moves past this pin.
-FROM ghcr.io/ublue-os/kinoite-main:45@sha256:e0efa35d92b2cc89761bdecd58ac2ba9e73242de51ca01cdc8ef314404c97e82 AS kinoite
+FROM ghcr.io/ublue-os/kinoite-main:45@sha256:aef7e538c5cd701cf85bf22460b641055cf355e4792ea17ab1ea5c53e27c7c0d AS kinoite
 
 # ---------------------------------------------------------------------------
 # intel: laptop/iGPU variant (published as emryk-ml-intel). Same payload and
